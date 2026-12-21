@@ -12,8 +12,9 @@ It doesn't log explosions, fire, or items moved by hoppers, and it can't undo ch
 
 ## Install
 
-1. Copy `Logger.phar` into your server's `plugins` folder.
-2. Restart the server.
+1. Download `Logger.phar` from the [latest release](https://github.com/Axenavi/Block-Logger-PocketMine/releases/latest).
+2. Copy it into your server's `plugins` folder.
+3. Restart the server.
 
 It needs PocketMine-MP 5 and was tested on 5.44.3.
 
