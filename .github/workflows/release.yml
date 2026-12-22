@@ -1,0 +1,35 @@
+# To release: raise the version in plugin.yml, push, then push a tag with what is new as its message:
+#   git tag -a v2.1.0 -m "Fixes ..."
+#   git push origin v2.1.0
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: find src -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php -d phar.readonly=0 build.php Logger.phar
+      - name: Check the version and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version: *//p' plugin.yml | tr -d "\"'\r")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, but plugin.yml says $version."
+            exit 1
+          fi
+          # The checkout only keeps the commit, not the tag's message.
+          git fetch -q --force --depth=1 origin "refs/tags/$GITHUB_REF_NAME:refs/tags/$GITHUB_REF_NAME"
+          git tag -l --format='%(contents)' "$GITHUB_REF_NAME" > notes.md
+          gh release create "$GITHUB_REF_NAME" Logger.phar --verify-tag --title "Logger $version" --notes-file notes.md

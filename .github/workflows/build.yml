@@ -1,0 +1,26 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check the code for syntax errors
+        run: find src -name '*.php' -print0 | xargs -0 -n1 php -l
+      - run: php -d phar.readonly=0 build.php Logger.phar
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Logger
+          path: Logger.phar
+          if-no-files-found: error

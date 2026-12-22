@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Plugin idea
+    url: https://github.com/Axenavi/Axenavi/issues/new?template=plugin-idea.yml
+    about: Suggest a new plugin

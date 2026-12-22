@@ -1,4 +1,8 @@
+<img src="assets/icon.png" width="128" alt="">
+
 # Block Logger
+
+[![Build](https://github.com/Axenavi/Block-Logger-PocketMine/actions/workflows/build.yml/badge.svg)](https://github.com/Axenavi/Block-Logger-PocketMine/actions/workflows/build.yml)
 
 A PocketMine-MP 5 plugin that records who placed and broke blocks, and who moved items in and out of containers. Use it to find out who griefed a build or emptied a chest.
 
@@ -41,3 +45,7 @@ Records are kept in `plugin_data/Logger/log.db`, an SQLite database. Times use t
 Based on [WhatTheServer](https://github.com/PatheticMing/WhatTheServer) by XdmingXD, and updated for PocketMine-MP 5 by [Axenavi](https://github.com/Axenavi).
 
 Licensed under the GNU General Public License v3.0, the same as the original. See [LICENSE](LICENSE).
+
+## Build it yourself
+
+With PHP 8, run `php -d phar.readonly=0 build.php Logger.phar` in this folder.
